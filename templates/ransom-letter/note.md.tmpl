@@ -1,0 +1,39 @@
+{{/* A ransom note for the office, ready to fill in.
+
+   Uses the package ransomnote: cutout() in running text, note() for
+   a whole note. */ -}}
+---
+title: A note for the office
+lang: en
+format: PDF/UA-2
+use: ransomnote
+ransomnote:
+  seed: 1
+---
+
+```{lua}
+cutout = ransomnote.cutout
+```
+
+# A note for the office
+
+Somebody has emptied the coffee fund again. The kitchen team asks
+the person concerned to bring {= cutout("42 dollars") =} back by
+Friday, in an unmarked envelope, no questions asked.
+
+The full message, as it was found on the fridge door this morning:
+
+```{lua}
+startrecording()
+```
+
+We have your stapler.
+
+Refill the coffee fund by Friday and nobody gets hurt. No police!
+
+```{lua}
+return ransomnote.note(stoprecording())
+```
+
+Every letter above is real text: a screen reader reads the note out
+loud as it was typed, and the document passes the PDF/UA checks.

@@ -1,0 +1,21 @@
+/* ransomnote: the cutouts that cutout() and note() in ransomnote.lua
+   make. Font, size, color and position of every letter are in its style
+   attribute, here only what applies to all of them. */
+
+/* A word stays together, like a piece of paper cut out in one go. The
+   space between words has the size of the surrounding font and is too
+   narrow beside the large cutouts; the margins make up for it. */
+.ransomnote .rn-word { white-space: nowrap; hyphens: manual;
+                       margin-left: 0.15em; margin-right: 0.15em; }
+
+/* Every letter is a cutout of its own: a box in the line that can be
+   turned (the angle is in its style attribute). line-height: 1.25,
+   otherwise the cutout takes the line height of the note and gets tall;
+   below 1.25 the dots of Ä, Ö and Ü stick out over the paper.
+   And a narrow gap between the cutouts. */
+.rn-letter { display: inline-block; line-height: 1.25; margin-right: 0.04em; }
+
+/* A note needs room between its lines, otherwise raised and lowered
+   cutouts of neighboring lines bump into each other. */
+.ransomnote-note   { font-size: 1.35em; }
+.ransomnote-note p { line-height: 2.1; text-align: left; margin-bottom: 0.8em; }
