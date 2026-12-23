@@ -6,3 +6,4 @@ license: MIT
 glu: 0.0.68
 keywords: [fun, letter, collage]
 example: templates/ransom-letter
+repository: https://github.com/boxesandglue/glu-pkg-ransomnote
