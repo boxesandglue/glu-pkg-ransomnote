@@ -1,0 +1,8 @@
+name: ransomnote
+version: 0.1.0
+summary: Text as if cut out of newspapers and glued on.
+authors: [Patrick Gundlach]
+license: MIT
+glu: 0.0.68
+keywords: [fun, letter, collage]
+example: templates/ransom-letter

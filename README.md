@@ -8,8 +8,8 @@ would rather stay anonymous.
 ![A note for the office, set with ransomnote](images/example.png)
 
 The package is for [glu](https://boxesandglue.dev/glu/), which turns
-Markdown, HTML and Lua into PDF. It needs a glu release newer than
-v0.0.67 (the cutouts use `display: inline-block` and `transform`).
+Markdown, HTML and Lua into PDF. It needs glu v0.0.68 or newer (the
+cutouts use `display: inline-block` and `transform`).
 
 
 ## Installation

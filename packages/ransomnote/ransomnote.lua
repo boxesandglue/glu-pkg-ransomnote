@@ -4,57 +4,70 @@
 --- office party, reminders about the coffee fund and other occasions
 --- where you would rather stay anonymous.
 ---
---- Usage
+--- ## Usage
 ---
----   use: ransomnote
+--- ```yaml
+--- use: ransomnote
+--- ```
 ---
----   The short name is up to the document, in its companion file or in a
----   Lua block:
+--- The short name is up to the document, in its companion file or in a
+--- Lua block:
 ---
----     cutout = ransomnote.cutout
+--- ```lua
+--- cutout = ransomnote.cutout
+--- ```
 ---
---- Calls
+--- ## Calls
 ---
----   In running text, in the middle of a sentence:
+--- In running text, in the middle of a sentence:
 ---
----     Bring {= cutout("1 million dollars") =} in cash.
+--- ```markdown
+--- Bring {= cutout("1 million dollars") =} in cash.
+--- ```
 ---
----   A whole note: two Lua blocks take the Markdown text between them and
----   pass it to note(), paragraphs separated by blank lines. The text must
----   be plain, without Markdown markup:
+--- A whole note: two Lua blocks take the Markdown text between them and
+--- pass it to `note()`, paragraphs separated by blank lines. The text must
+--- be plain, without Markdown markup:
 ---
----     ```{lua}
----     startrecording()
----     ```
+--- ````markdown
+--- ```{lua}
+--- startrecording()
+--- ```
 ---
----     We have your hamster.
+--- We have your hamster.
 ---
----     Leave the cookies under the stairs by Friday.
+--- Leave the cookies under the stairs by Friday.
 ---
----     ```{lua}
----     return ransomnote.note(stoprecording())
----     ```
+--- ```{lua}
+--- return ransomnote.note(stoprecording())
+--- ```
+--- ````
 ---
---- Options in the front matter under "ransomnote:"
+--- ## Options
 ---
----   seed: 1            another number, other cutouts
----   colorful: false    newspaper only, without colorful magazine pages
+--- In the front matter:
 ---
---- Randomness
+--- ```yaml
+--- ransomnote:
+---   seed: 1          # another number, other cutouts
+---   colorful: false  # newspaper only, without colorful magazine pages
+--- ```
 ---
----   How a text looks depends on the text itself and on the seed only:
----   every run gives the same PDF, and the same sentence looks the same in
----   two places, as if photocopied.
+--- ## Randomness
 ---
---- Accessibility (PDF/UA)
+--- How a text looks depends on the text itself and on the seed only:
+--- every run gives the same PDF, and the same sentence looks the same in
+--- two places, as if photocopied.
 ---
----   Every letter is real text in a span of its own, only its look
----   changes. Upper and lower case are changed by text-transform in the
----   CSS, so screen readers read the text as it is written in the
----   document. A document with cutouts passes the check with
----   verapdf -f ua1. When copying from the PDF, some programs guess spaces
----   into the gaps between the cutouts ("ha ms te r"). For humans reading
----   remains a challenge, which is the point.
+--- ## Accessibility (PDF/UA)
+---
+--- Every letter is real text in a span of its own, only its look
+--- changes. Upper and lower case are changed by `text-transform` in the
+--- CSS, so screen readers read the text as it is written in the
+--- document. A document with cutouts passes the PDF/UA checks. When
+--- copying from the PDF, some programs guess spaces into the gaps
+--- between the cutouts ("ha ms te r"). For humans reading remains a
+--- challenge, which is the point.
 
 local name = ...
 
